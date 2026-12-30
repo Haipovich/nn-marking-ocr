@@ -1,5 +1,3 @@
-"""Тесты пайплайна инференса с моком OCREngine (без скачивания весов)."""
-
 from __future__ import annotations
 
 import json

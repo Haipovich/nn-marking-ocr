@@ -1,5 +1,3 @@
-"""Предобработка промышленных фотографий маркировки металла."""
-
 from __future__ import annotations
 
 import cv2
@@ -16,7 +14,6 @@ def mask_camera_overlay(
     height: int = 85,
     width: int = 190,
 ) -> ImageArray:
-    """Закрашивает штамп камеры (ГД42 HH:MM:SS) в левом верхнем углу цветом фона."""
     out = img_bgr.copy()
     h, w = out.shape[:2]
     oh = min(height, h)
@@ -37,7 +34,6 @@ def enhance_contrast(
     clip_limit: float = 2.5,
     grid_size: int = 8,
 ) -> ImageArray:
-    """Повышает локальный контраст (CLAHE по L-каналу в пространстве LAB)."""
     lab = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2LAB)
     l_chan, a_chan, b_chan = cv2.split(lab)
     clahe = cv2.createCLAHE(clipLimit=clip_limit, tileGridSize=(grid_size, grid_size))
@@ -48,7 +44,6 @@ def enhance_contrast(
 
 
 def connect_dot_matrix(img_bgr: ImageArray, kernel_size: int = 3) -> ImageArray:
-    """Соединяет близкие точки точечно-матричной маркировки морфологическим расширением."""
     k = max(1, kernel_size)
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
     result: ImageArray = cv2.dilate(img_bgr, kernel, iterations=1).astype(np.uint8)
@@ -56,7 +51,6 @@ def connect_dot_matrix(img_bgr: ImageArray, kernel_size: int = 3) -> ImageArray:
 
 
 def rotate_image(img_bgr: ImageArray, angle: int) -> ImageArray:
-    """Поворачивает изображение на 0, 90, 180 или 270 градусов по часовой стрелке."""
     norm = angle % 360
     if norm == 0:
         return np.asarray(img_bgr.copy(), dtype=np.uint8)
@@ -73,7 +67,6 @@ def prepare_variants(
     img_bgr: ImageArray,
     cfg: PreprocessConfig | None = None,
 ) -> list[tuple[str, ImageArray]]:
-    """Готовит варианты изображения для OCR: базовый (без штампа) и усиленный."""
     p_cfg = cfg or PreprocessConfig()
     masked = mask_camera_overlay(img_bgr, height=p_cfg.overlay_height, width=p_cfg.overlay_width)
     enhanced = enhance_contrast(

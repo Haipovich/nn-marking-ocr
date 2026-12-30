@@ -1,5 +1,3 @@
-"""Тесты парсинга эталонной разметки из имён файлов и стратификации."""
-
 from __future__ import annotations
 
 from pathlib import Path

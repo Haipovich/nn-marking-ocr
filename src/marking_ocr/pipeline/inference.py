@@ -1,5 +1,3 @@
-"""Пайплайн инференса, визуализации bounding boxes и экспорта результатов."""
-
 from __future__ import annotations
 
 import json
@@ -19,8 +17,6 @@ from marking_ocr.models.parser import ParsedMarking, parse_marking_fields
 
 @dataclass(frozen=True)
 class RecognitionOutput:
-    """Полный результат обработки одного изображения."""
-
     result: OCRResult
     parsed: ParsedMarking
     rotated_image_bgr: ImageArray
@@ -28,7 +24,6 @@ class RecognitionOutput:
 
 
 def _score_candidate(parsed: ParsedMarking) -> float:
-    """Эвристика выбора лучшего угла/варианта предобработки без знания ground truth."""
     score = 0.0
     if parsed.heat_no:
         score += 3.0
@@ -45,7 +40,6 @@ def _score_candidate(parsed: ParsedMarking) -> float:
 
 
 def draw_ocr_overlay(img_bgr: ImageArray, boxes: list[OCRBox]) -> ImageArray:
-    """Рисует рамки распознанного текста и короткие подписи confidence на изображении."""
     canvas = img_bgr.copy()
     for box in boxes:
         pts = np.array(box.bbox, dtype=np.int32).reshape((-1, 1, 2))
@@ -75,7 +69,6 @@ def recognize_image(
     angles_override: tuple[int, ...] | None = None,
     single_variant: bool = False,
 ) -> RecognitionOutput:
-    """Запускает OCR с опциональным перебором углов поворота и предобработкой."""
     p_cfg = cfg or PreprocessConfig()
     start = time.perf_counter()
 
@@ -142,7 +135,6 @@ def recognize_image(
 
 
 def output_to_json_bytes(output: RecognitionOutput, filename: str = "") -> bytes:
-    """Сериализует результат распознавания в JSON."""
     payload: dict[str, Any] = {
         "filename": filename,
         "angle": output.result.angle,
@@ -157,7 +149,6 @@ def output_to_json_bytes(output: RecognitionOutput, filename: str = "") -> bytes
 
 
 def output_to_csv_bytes(output: RecognitionOutput, filename: str = "") -> bytes:
-    """Сериализует извлечённые реквизиты в UTF-8 BOM CSV."""
     row: dict[str, str | float | int] = {
         "filename": filename,
         "angle": output.result.angle,

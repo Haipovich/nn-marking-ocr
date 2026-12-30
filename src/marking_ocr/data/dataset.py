@@ -1,5 +1,3 @@
-"""Индексация изображений, парсинг эталонов из имён файлов и стратифицированный split."""
-
 from __future__ import annotations
 
 import random
@@ -33,8 +31,6 @@ def _extract_prefix(heat_no: str) -> str:
 
 @dataclass(frozen=True)
 class MarkingSample:
-    """Описание одного снимка маркировки с эталонными полями из имени файла."""
-
     path: Path
     filename: str
     pipe_no: str
@@ -46,7 +42,6 @@ class MarkingSample:
 
 
 def parse_filename_ground_truth(path: Path) -> MarkingSample:
-    """Извлекает эталонные значения номера плавки и номера листа из имени файла."""
     match = FILENAME_RE.search(path.name)
     if not match:
         raise ValueError(f"Имя файла не соответствует шаблону разметки: {path.name}")
@@ -66,7 +61,6 @@ def parse_filename_ground_truth(path: Path) -> MarkingSample:
 
 
 def load_dataset_index(raw_dir: Path) -> list[MarkingSample]:
-    """Сканирует каталог изображений и возвращает отсортированный индекс с разметкой."""
     samples: list[MarkingSample] = []
     for path in sorted(raw_dir.glob("*.jpg")):
         if not path.is_file():
@@ -81,7 +75,6 @@ def stratified_split(
     test_ratio: float = 0.20,
     seed: int = 42,
 ) -> tuple[list[MarkingSample], list[MarkingSample], list[MarkingSample]]:
-    """Делит выборку на (train, val, test) со стратификацией по префиксу плавки."""
     groups: dict[str, list[MarkingSample]] = defaultdict(list)
     for sample in samples:
         groups[sample.prefix].append(sample)
@@ -109,7 +102,6 @@ def stratified_subsample(
     n_total: int,
     seed: int = 42,
 ) -> list[MarkingSample]:
-    """Формирует сбалансированную стратифицированную подвыборку размером ~n_total."""
     if len(samples) <= n_total:
         return list(samples)
     groups: dict[str, list[MarkingSample]] = defaultdict(list)

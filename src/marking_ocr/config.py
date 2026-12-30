@@ -1,5 +1,3 @@
-"""Типизированная конфигурация проекта распознавания маркировки (OCR)."""
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -8,8 +6,6 @@ from pydantic import BaseModel, Field
 
 
 class OCRThresholds(BaseModel):
-    """Целевые пороги качества, зафиксированные в ТЗ до экспериментов."""
-
     exact_match_heat: float = 0.80
     exact_match_sheet: float = 0.80
     pair_exact_match: float = 0.75
@@ -18,8 +14,6 @@ class OCRThresholds(BaseModel):
 
 
 class PreprocessConfig(BaseModel):
-    """Параметры предобработки промышленных фотографий."""
-
     overlay_height: int = Field(default=85, ge=0)
     overlay_width: int = Field(default=190, ge=0)
     clahe_clip_limit: float = Field(default=2.5, gt=0.0)
@@ -29,8 +23,6 @@ class PreprocessConfig(BaseModel):
 
 
 class ProjectConfig(BaseModel):
-    """Корневая конфигурация путей и параметров пайплайна."""
-
     project_root: Path = Field(default_factory=lambda: Path(__file__).resolve().parents[2])
     thresholds: OCRThresholds = Field(default_factory=OCRThresholds)
     preprocess: PreprocessConfig = Field(default_factory=PreprocessConfig)

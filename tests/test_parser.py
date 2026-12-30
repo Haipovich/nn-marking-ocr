@@ -1,5 +1,3 @@
-"""Тесты нормализации омоглифов и парсера реквизитов маркировки."""
-
 from __future__ import annotations
 
 from marking_ocr.models.base import OCRBox

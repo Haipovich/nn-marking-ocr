@@ -1,5 +1,3 @@
-"""CLI оценки и сравнения OCR-конфигураций на отложенной тестовой выборке."""
-
 from __future__ import annotations
 
 import importlib.metadata
@@ -26,7 +24,6 @@ from marking_ocr.pipeline.inference import recognize_image
 
 
 def _read_image_unicode(path: Path) -> ImageArray:
-    """Читает изображение с кириллическим путём на Windows."""
     buf = np.fromfile(str(path), dtype=np.uint8)
     img = cv2.imdecode(buf, cv2.IMREAD_COLOR)
     if img is None:
@@ -63,7 +60,6 @@ def _get_versions() -> list[dict[str, str]]:
 
 
 def _copy_demo_samples(test_samples: list[MarkingSample], samples_dir: Path) -> list[str]:
-    """Сохраняет 12 репрезентативных тестовых фото (по 4 на каждую группу В/Z/V)."""
     samples_dir.mkdir(parents=True, exist_ok=True)
     for existing in samples_dir.glob("*.jpg"):
         existing.unlink()
@@ -153,7 +149,6 @@ def run_evaluation(
     rapid_n: int = 120,
     easy_n: int = 24,
 ) -> dict[str, Any]:
-    """Полный бенчмарк OCR-движков и предобработки на отложенном тесте."""
     cfg = config or ProjectConfig()
     cfg.artifacts_dir.mkdir(parents=True, exist_ok=True)
 
@@ -256,7 +251,6 @@ def run_evaluation(
 
 
 def main() -> None:
-    """Точка входа CLI."""
     run_evaluation()
 
 

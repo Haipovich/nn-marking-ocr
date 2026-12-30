@@ -1,5 +1,3 @@
-"""Тесты метрик Exact Match, Pair EM и CER."""
-
 from __future__ import annotations
 
 import pytest

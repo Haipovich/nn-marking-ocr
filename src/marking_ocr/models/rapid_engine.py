@@ -1,5 +1,3 @@
-"""Обёртка над RapidOCR (локальные ONNX-модели PP-OCRv6_det_small / PP-OCRv6_rec_small)."""
-
 from __future__ import annotations
 
 from typing import Any
@@ -10,8 +8,6 @@ from marking_ocr.models.base import ImageArray, OCRBox
 
 
 class RapidOCREngine:
-    """Быстрый офлайн CPU-движок на встроенных ONNX-моделях RapidOCR."""
-
     name = "RapidOCR (PP-OCRv6)"
 
     def __init__(

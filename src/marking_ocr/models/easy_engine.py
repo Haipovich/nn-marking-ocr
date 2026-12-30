@@ -1,5 +1,3 @@
-"""Обёртка над EasyOCR (детектор CRAFT + распознаватель CRNN на PyTorch)."""
-
 from __future__ import annotations
 
 from typing import Any
@@ -11,8 +9,6 @@ from marking_ocr.models.base import ImageArray, OCRBox
 
 
 class EasyOCREngine:
-    """Нейросетевой OCR-движок EasyOCR для сравнения с RapidOCR."""
-
     name = "EasyOCR (CRAFT+CRNN)"
 
     def __init__(self, langs: list[str] | None = None, gpu: bool | None = None) -> None:

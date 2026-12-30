@@ -1,5 +1,3 @@
-"""Нормализация омоглифов и предметный парсер реквизитов маркировки листов."""
-
 from __future__ import annotations
 
 import re
@@ -54,17 +52,14 @@ STEEL_GRADE_RE = re.compile(r"\b(10Г2ФБЮ|09Г2С|17Г1С|К\d{2}(?:-\d)?|K\d
 
 
 def is_camera_stamp(text: str) -> bool:
-    """Определяет штамп видеокамеры (ГД42 или время HH:MM:SS)."""
     return bool(CAMERA_STAMP_RE.match(text.strip()))
 
 
 def normalize_digits(text: str) -> str:
-    """Приводит омоглифы внутри цифрового фрагмента к арабским цифрам."""
     return text.translate(DIGIT_FIX_MAP)
 
 
 def canonicalize_heat(heat: str) -> str:
-    """Приводит номер плавки к единому виду для сравнения (префикс В/Z/V + цифры)."""
     cleaned = re.sub(r"[\s\-_/]+", "", heat.strip().upper())
     cleaned = re.sub(r"^20\d{2}", "", cleaned)
     if not cleaned:
@@ -84,15 +79,12 @@ def canonicalize_heat(heat: str) -> str:
 
 
 def canonicalize_sheet(sheet: str) -> str:
-    """Убирает дефисы и пробелы из номера листа (19120-1002 -> 191201002)."""
     cleaned = normalize_digits(sheet.strip())
     return re.sub(r"\D", "", cleaned)
 
 
 @dataclass(frozen=True)
 class ParsedMarking:
-    """Структурированные реквизиты, извлечённые из OCR-вывода."""
-
     supplier: str
     heat_no: str
     sheet_no: str
@@ -106,7 +98,6 @@ class ParsedMarking:
 
 
 def _extract_heat(joined_text: str) -> tuple[str, str]:
-    """Ищет номер плавки и соответствующего поставщика."""
     for match in HEAT_MMK_YEAR_RE.finditer(joined_text):
         digits = re.sub(r"\D", "", normalize_digits(match.group(1)))
         if len(digits) == 6:
@@ -143,7 +134,6 @@ def _extract_heat(joined_text: str) -> tuple[str, str]:
 
 
 def _extract_sheet(texts: list[str], joined_text: str, supplier: str, heat_no: str) -> str:
-    """Извлекает номер листа с учётом формата поставщика."""
     norm_joined = normalize_digits(joined_text) if "ММК" in supplier else joined_text
 
     dash_match = SHEET_MMK_DASH_RE.search(norm_joined)
@@ -178,7 +168,6 @@ def _extract_sheet(texts: list[str], joined_text: str, supplier: str, heat_no: s
 
 
 def parse_marking_fields(boxes: list[OCRBox]) -> ParsedMarking:
-    """Разбирает список OCRBox в структурированные реквизиты прокатного листа."""
     filtered = [b for b in boxes if b.text.strip() and not is_camera_stamp(b.text)]
     if not filtered:
         return ParsedMarking(

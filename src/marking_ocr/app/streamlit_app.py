@@ -1,5 +1,3 @@
-"""Веб-интерфейс MVP на Streamlit для автоматического считывания маркировки листов."""
-
 from __future__ import annotations
 
 import json

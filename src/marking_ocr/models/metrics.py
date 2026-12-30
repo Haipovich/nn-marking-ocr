@@ -1,5 +1,3 @@
-"""Метрики качества распознавания маркировки: Exact Match, Pair EM и CER."""
-
 from __future__ import annotations
 
 from collections import defaultdict
@@ -11,7 +9,6 @@ from marking_ocr.models.parser import canonicalize_heat, canonicalize_sheet
 
 
 def levenshtein_distance(ref: str, hyp: str) -> int:
-    """Классическое расстояние Левенштейна между двумя строками."""
     if ref == hyp:
         return 0
     if not ref:
@@ -34,7 +31,6 @@ def levenshtein_distance(ref: str, hyp: str) -> int:
 
 
 def compute_cer(ref: str, hyp: str) -> float:
-    """Посимвольная ошибка (Character Error Rate), ограниченная сверху 1.0."""
     if not ref and not hyp:
         return 0.0
     if not ref:
@@ -45,8 +41,6 @@ def compute_cer(ref: str, hyp: str) -> float:
 
 @dataclass(frozen=True)
 class EvalRecord:
-    """Результат распознавания одного тестового изображения."""
-
     filename: str
     prefix: str
     supplier: str
@@ -127,7 +121,6 @@ def evaluate_predictions(
     records: list[EvalRecord],
     thresholds: OCRThresholds | None = None,
 ) -> dict[str, Any]:
-    """Считает сводные метрики и разбивку по группам/поставщикам (В, Z, V)."""
     cfg = thresholds or OCRThresholds()
     by_prefix: dict[str, list[EvalRecord]] = defaultdict(list)
     for rec in records:
