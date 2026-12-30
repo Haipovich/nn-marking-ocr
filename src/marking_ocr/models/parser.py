@@ -9,7 +9,6 @@ from marking_ocr.models.base import OCRBox
 
 CAMERA_STAMP_RE = re.compile(r"^\s*(?:ГД|GD|TA)\s*\d{2}\s*$|^\s*\d{1,2}:\d{2}:\d{2}\s*$", re.I)
 
-# Замена визуально совпадающих букв и цифр для цифровых сегментов.
 DIGIT_FIX_MAP = str.maketrans(
     {
         "O": "0",
@@ -47,13 +46,10 @@ HEAT_WITH_YEAR_RE = re.compile(
 HEAT_MMK_RE = re.compile(r"\b([ВB])[ ]*([0-9OОoоIlІ|Зз]{5,6})\b")
 HEAT_US_RE = re.compile(r"\b([ZVvz])[ ]*([0-9OОoоIlІ|Зз]{4,6})\b")
 
-# Номер листа ММК: 19120-1002 или 191201002 (8-9 цифр).
 SHEET_MMK_DASH_RE = re.compile(r"\b(\d{4,5})\s*[-–—]\s*(\d{3,4})\b")
 SHEET_MMK_SOLID_RE = re.compile(r"\b(1[89]\d{6,7}|2\d{7})\b")
 
-# Габариты листа вида 12,0x3134x12030 (также * и + как искажённый символ умножения).
 DIMENSIONS_RE = re.compile(r"(\d{1,2}[.,]?\d{0,2})\s*[xхXХ*×+]\s*(\d{3,4})\s*[xхXХ*×+]\s*(\d{4,5})")
-# Марка стали / класс прочности.
 STEEL_GRADE_RE = re.compile(r"\b(10Г2ФБЮ|09Г2С|17Г1С|К\d{2}(?:-\d)?|K\d{2}(?:-\d)?)\b")
 
 
@@ -80,7 +76,6 @@ def canonicalize_heat(heat: str) -> str:
     elif first in ("Z", "V"):
         prefix = first
     elif first == "8":
-        # Иногда B/В распознаётся как 8 в начале плавки ММК.
         prefix = "В"
     else:
         return cleaned
@@ -112,13 +107,11 @@ class ParsedMarking:
 
 def _extract_heat(joined_text: str) -> tuple[str, str]:
     """Ищет номер плавки и соответствующего поставщика."""
-    # Реальный OCR-паттерн ММК с годом (где В может читаться как 8, партия может склеиться справа).
     for match in HEAT_MMK_YEAR_RE.finditer(joined_text):
         digits = re.sub(r"\D", "", normalize_digits(match.group(1)))
         if len(digits) == 6:
             return f"В{digits}", "ММК"
 
-    # Реальный OCR-паттерн Уральской Стали с годом (Z после дефиса иногда читается как 2).
     for match in HEAT_US_YEAR_RE.finditer(joined_text):
         raw_pref = match.group(1).upper()
         prefix = "Z" if raw_pref == "2" else raw_pref
@@ -153,7 +146,6 @@ def _extract_sheet(texts: list[str], joined_text: str, supplier: str, heat_no: s
     """Извлекает номер листа с учётом формата поставщика."""
     norm_joined = normalize_digits(joined_text) if "ММК" in supplier else joined_text
 
-    # Формат ММК: раскат-лист (19120-1002) или слитные 8-9 цифр.
     dash_match = SHEET_MMK_DASH_RE.search(norm_joined)
     if dash_match:
         return f"{dash_match.group(1)}{dash_match.group(2)}"
@@ -163,7 +155,6 @@ def _extract_sheet(texts: list[str], joined_text: str, supplier: str, heat_no: s
         return solid_match.group(1)
 
     if supplier == "Уральская Сталь":
-        # Ищем 1-3-значное число рядом со строкой плавки/партии.
         heat_digits = re.sub(r"\D", "", heat_no)
         candidates: list[str] = []
         for t in texts:
@@ -175,7 +166,6 @@ def _extract_sheet(texts: list[str], joined_text: str, supplier: str, heat_no: s
         if candidates:
             return candidates[-1]
 
-    # Общий fallback: короткий номер или составной номер, отличный от года и плавки.
     heat_digits = re.sub(r"\D", "", heat_no)
     for t in texts:
         m = re.fullmatch(r"(\d{4,5})\s*[-–—]\s*(\d{1,4})", t.strip())

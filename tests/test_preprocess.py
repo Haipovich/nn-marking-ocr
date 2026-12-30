@@ -16,10 +16,10 @@ from marking_ocr.data.preprocess import (
 
 def test_mask_camera_overlay_replaces_corner() -> None:
     img = np.full((240, 320, 3), 80, dtype=np.uint8)
-    img[:30, :60] = 255  # имитация белого штампа ГД42
+    img[:30, :60] = 255
     masked = mask_camera_overlay(img, height=50, width=100)
     assert masked[:30, :60].mean() == pytest.approx(80.0, abs=1.0)
-    assert img[:30, :60].mean() == 255.0  # исходник не мутирован
+    assert img[:30, :60].mean() == 255.0
 
 
 def test_enhance_and_dot_matrix_preserve_shape() -> None:
@@ -30,7 +30,7 @@ def test_enhance_and_dot_matrix_preserve_shape() -> None:
     dot = connect_dot_matrix(enh, kernel_size=3)
     assert enh.shape == img.shape
     assert dot.shape == img.shape
-    assert dot[50, 51, 0] > 90  # промежуток между точками заполнился
+    assert dot[50, 51, 0] > 90
 
 
 def test_rotate_image_and_variants() -> None:

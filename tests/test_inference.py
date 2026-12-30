@@ -18,7 +18,6 @@ class _StubEngine:
     name = "StubOCR"
 
     def recognize(self, img_bgr: ImageArray) -> list[OCRBox]:
-        # Имитируем, что текст читается только при вертикальном повороте (h > w).
         h, w = img_bgr.shape[:2]
         if h > w:
             return [

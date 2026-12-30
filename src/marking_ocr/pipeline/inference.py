@@ -112,7 +112,6 @@ def recognize_image(
                 best_angle = angle
                 best_variant = variant_name
                 best_img = rotated
-            # Ранний выход: нашли и плавку, и лист с хорошей уверенностью.
             if parsed.heat_no and parsed.sheet_no and parsed.mean_confidence >= 0.65:
                 break
         if (

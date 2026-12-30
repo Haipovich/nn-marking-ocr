@@ -25,9 +25,9 @@ def levenshtein_distance(ref: str, hyp: str) -> int:
         for j, h_ch in enumerate(hyp, start=1):
             cost = 0 if r_ch == h_ch else 1
             curr[j] = min(
-                curr[j - 1] + 1,  # insertion
-                prev[j] + 1,  # deletion
-                prev[j - 1] + cost,  # substitution
+                curr[j - 1] + 1,
+                prev[j] + 1,
+                prev[j - 1] + cost,
             )
         prev = curr
     return prev[-1]

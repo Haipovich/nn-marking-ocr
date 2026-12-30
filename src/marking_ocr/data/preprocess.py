@@ -51,7 +51,6 @@ def connect_dot_matrix(img_bgr: ImageArray, kernel_size: int = 3) -> ImageArray:
     """Соединяет близкие точки точечно-матричной маркировки морфологическим расширением."""
     k = max(1, kernel_size)
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
-    # Для светлой краски на тёмном металле dilate соединяет точки в более цельные штрихи.
     result: ImageArray = cv2.dilate(img_bgr, kernel, iterations=1).astype(np.uint8)
     return result
 

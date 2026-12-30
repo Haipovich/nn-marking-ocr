@@ -48,7 +48,6 @@ class RapidOCREngine:
                 boxes.append(OCRBox(bbox=bbox, text=str(text).strip(), confidence=score_val))
             return boxes
 
-        # Совместимость с кортежным форматом более ранних версий RapidOCR.
         if isinstance(output, tuple) and output[0]:
             boxes = []
             for pts_raw, text, conf in output[0]:
