@@ -1,0 +1,348 @@
+{
+  "project": "Создание системы автоматического считывания маркировки продукции (буквенные и цифровые изображения)",
+  "author": "Хисматов Егор, группа ИПО-3",
+  "version": "v1.0",
+  "dataset": {
+    "total": 2906,
+    "train": 2035,
+    "val": 290,
+    "test": 581,
+    "by_prefix": {
+      "В": 1611,
+      "Z": 842,
+      "V": 453
+    },
+    "rapid_eval_n": 120,
+    "easy_eval_n": 24,
+    "demo_samples": [
+      "Труба №33637 Плавка №2023-В305222 Лист №191601002.jpg",
+      "Труба №40293 Плавка №2023-В208396 Лист №191601002.jpg",
+      "Труба №31696 Плавка №2023-В106162 Лист №191501002.jpg",
+      "Труба №33461 Плавка №2023-В305228 Лист №191601002.jpg",
+      "Труба №41802 Плавка №2023-Z32167 Лист №5.jpg",
+      "Труба №35906 Плавка №2023-Z31127 Лист №29.jpg",
+      "Труба №42100 Плавка №2023-Z32255 Лист №13.jpg",
+      "Труба №64284 Плавка №2023-Z33527 Лист №13.jpg",
+      "Труба №42695 Плавка №2023-V31997 Лист №19.jpg",
+      "Труба №42207 Плавка №2023-V31959 Лист №5.jpg",
+      "Труба №37337 Плавка №2023-V31067 Лист №2.jpg",
+      "Труба №42295 Плавка №2023-V32005 Лист №8.jpg"
+    ]
+  },
+  "thresholds": {
+    "exact_match_heat": 0.8,
+    "exact_match_sheet": 0.8,
+    "pair_exact_match": 0.75,
+    "cer_max": 0.1,
+    "non_empty_rate": 0.9
+  },
+  "preprocess": {
+    "overlay_height": 85,
+    "overlay_width": 190,
+    "clahe_clip_limit": 2.5,
+    "clahe_grid_size": 8,
+    "dot_morph_kernel": 3,
+    "candidate_angles": [
+      90,
+      270,
+      0
+    ]
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cpu_count": 16
+  },
+  "versions": [
+    {
+      "component": "Python",
+      "library": "runtime",
+      "version": "3.13.14"
+    },
+    {
+      "component": "Численные массивы",
+      "library": "numpy",
+      "version": "2.6.0"
+    },
+    {
+      "component": "Таблицы",
+      "library": "pandas",
+      "version": "3.1.2"
+    },
+    {
+      "component": "Компьютерное зрение",
+      "library": "opencv-python-headless",
+      "version": "5.1.0.95"
+    },
+    {
+      "component": "Работа с фото",
+      "library": "pillow",
+      "version": "13.0.0"
+    },
+    {
+      "component": "OCR (PP-OCRv4/v5 ONNX)",
+      "library": "rapidocr",
+      "version": "3.10.1"
+    },
+    {
+      "component": "ONNX Runtime",
+      "library": "onnxruntime",
+      "version": "1.32.0"
+    },
+    {
+      "component": "OCR (CRAFT + CRNN)",
+      "library": "easyocr",
+      "version": "1.7.2"
+    },
+    {
+      "component": "PyTorch",
+      "library": "torch",
+      "version": "2.16.0"
+    },
+    {
+      "component": "Конфигурация",
+      "library": "pydantic",
+      "version": "2.14.4"
+    },
+    {
+      "component": "Веб-интерфейс",
+      "library": "streamlit",
+      "version": "1.69.0"
+    },
+    {
+      "component": "Графики",
+      "library": "plotly",
+      "version": "7.3.0"
+    }
+  ],
+  "configs": {
+    "RapidOCR baseline (0°, raw)": {
+      "overall": {
+        "n": 120,
+        "exact_match_heat": 0.225,
+        "exact_match_sheet": 0.2167,
+        "pair_exact_match": 0.15,
+        "cer_heat": 0.6849,
+        "cer_sheet": 0.6898,
+        "cer_avg": 0.6874,
+        "non_empty_rate": 0.3083,
+        "avg_sec_per_image": 0.475,
+        "passes": {
+          "exact_match_heat": false,
+          "exact_match_sheet": false,
+          "pair_exact_match": false,
+          "cer_max": false,
+          "non_empty_rate": false
+        }
+      },
+      "by_prefix": {
+        "V": {
+          "n": 19,
+          "exact_match_heat": 0.0526,
+          "exact_match_sheet": 0.0,
+          "pair_exact_match": 0.0,
+          "cer_heat": 0.8596,
+          "cer_sheet": 1.0,
+          "cer_avg": 0.9298,
+          "non_empty_rate": 0.1579,
+          "avg_sec_per_image": 0.535,
+          "passes": {
+            "exact_match_heat": false,
+            "exact_match_sheet": false,
+            "pair_exact_match": false,
+            "cer_max": false,
+            "non_empty_rate": false
+          }
+        },
+        "Z": {
+          "n": 35,
+          "exact_match_heat": 0.0286,
+          "exact_match_sheet": 0.0,
+          "pair_exact_match": 0.0,
+          "cer_heat": 0.9714,
+          "cer_sheet": 1.0,
+          "cer_avg": 0.9857,
+          "non_empty_rate": 0.0286,
+          "avg_sec_per_image": 0.458,
+          "passes": {
+            "exact_match_heat": false,
+            "exact_match_sheet": false,
+            "pair_exact_match": false,
+            "cer_max": false,
+            "non_empty_rate": false
+          }
+        },
+        "В": {
+          "n": 66,
+          "exact_match_heat": 0.3788,
+          "exact_match_sheet": 0.3939,
+          "pair_exact_match": 0.2727,
+          "cer_heat": 0.4827,
+          "cer_sheet": 0.436,
+          "cer_avg": 0.4594,
+          "non_empty_rate": 0.5,
+          "avg_sec_per_image": 0.466,
+          "passes": {
+            "exact_match_heat": false,
+            "exact_match_sheet": false,
+            "pair_exact_match": false,
+            "cer_max": false,
+            "non_empty_rate": false
+          }
+        }
+      }
+    },
+    "RapidOCR enhanced (multi-angle + CLAHE/dot)": {
+      "overall": {
+        "n": 120,
+        "exact_match_heat": 0.375,
+        "exact_match_sheet": 0.25,
+        "pair_exact_match": 0.1833,
+        "cer_heat": 0.4933,
+        "cer_sheet": 0.6111,
+        "cer_avg": 0.5522,
+        "non_empty_rate": 0.5,
+        "avg_sec_per_image": 1.927,
+        "passes": {
+          "exact_match_heat": false,
+          "exact_match_sheet": false,
+          "pair_exact_match": false,
+          "cer_max": false,
+          "non_empty_rate": false
+        }
+      },
+      "by_prefix": {
+        "V": {
+          "n": 19,
+          "exact_match_heat": 0.4737,
+          "exact_match_sheet": 0.0526,
+          "pair_exact_match": 0.0526,
+          "cer_heat": 0.3684,
+          "cer_sheet": 0.9474,
+          "cer_avg": 0.6579,
+          "non_empty_rate": 0.5789,
+          "avg_sec_per_image": 2.212,
+          "passes": {
+            "exact_match_heat": false,
+            "exact_match_sheet": false,
+            "pair_exact_match": false,
+            "cer_max": false,
+            "non_empty_rate": false
+          }
+        },
+        "Z": {
+          "n": 35,
+          "exact_match_heat": 0.1714,
+          "exact_match_sheet": 0.0,
+          "pair_exact_match": 0.0,
+          "cer_heat": 0.8095,
+          "cer_sheet": 1.0,
+          "cer_avg": 0.9048,
+          "non_empty_rate": 0.0857,
+          "avg_sec_per_image": 2.521,
+          "passes": {
+            "exact_match_heat": false,
+            "exact_match_sheet": false,
+            "pair_exact_match": false,
+            "cer_max": false,
+            "non_empty_rate": false
+          }
+        },
+        "В": {
+          "n": 66,
+          "exact_match_heat": 0.4545,
+          "exact_match_sheet": 0.4394,
+          "pair_exact_match": 0.3182,
+          "cer_heat": 0.3615,
+          "cer_sheet": 0.3081,
+          "cer_avg": 0.3348,
+          "non_empty_rate": 0.697,
+          "avg_sec_per_image": 1.53,
+          "passes": {
+            "exact_match_heat": false,
+            "exact_match_sheet": false,
+            "pair_exact_match": false,
+            "cer_max": false,
+            "non_empty_rate": false
+          }
+        }
+      }
+    },
+    "EasyOCR enhanced (90°/270° + CLAHE/dot)": {
+      "overall": {
+        "n": 24,
+        "exact_match_heat": 0.0,
+        "exact_match_sheet": 0.0,
+        "pair_exact_match": 0.0,
+        "cer_heat": 1.0,
+        "cer_sheet": 1.0,
+        "cer_avg": 1.0,
+        "non_empty_rate": 0.0,
+        "avg_sec_per_image": 6.985,
+        "passes": {
+          "exact_match_heat": false,
+          "exact_match_sheet": false,
+          "pair_exact_match": false,
+          "cer_max": false,
+          "non_empty_rate": false
+        }
+      },
+      "by_prefix": {
+        "V": {
+          "n": 4,
+          "exact_match_heat": 0.0,
+          "exact_match_sheet": 0.0,
+          "pair_exact_match": 0.0,
+          "cer_heat": 1.0,
+          "cer_sheet": 1.0,
+          "cer_avg": 1.0,
+          "non_empty_rate": 0.0,
+          "avg_sec_per_image": 6.2,
+          "passes": {
+            "exact_match_heat": false,
+            "exact_match_sheet": false,
+            "pair_exact_match": false,
+            "cer_max": false,
+            "non_empty_rate": false
+          }
+        },
+        "Z": {
+          "n": 7,
+          "exact_match_heat": 0.0,
+          "exact_match_sheet": 0.0,
+          "pair_exact_match": 0.0,
+          "cer_heat": 1.0,
+          "cer_sheet": 1.0,
+          "cer_avg": 1.0,
+          "non_empty_rate": 0.0,
+          "avg_sec_per_image": 7.37,
+          "passes": {
+            "exact_match_heat": false,
+            "exact_match_sheet": false,
+            "pair_exact_match": false,
+            "cer_max": false,
+            "non_empty_rate": false
+          }
+        },
+        "В": {
+          "n": 13,
+          "exact_match_heat": 0.0,
+          "exact_match_sheet": 0.0,
+          "pair_exact_match": 0.0,
+          "cer_heat": 1.0,
+          "cer_sheet": 1.0,
+          "cer_avg": 1.0,
+          "non_empty_rate": 0.0,
+          "avg_sec_per_image": 7.019,
+          "passes": {
+            "exact_match_heat": false,
+            "exact_match_sheet": false,
+            "pair_exact_match": false,
+            "cer_max": false,
+            "non_empty_rate": false
+          }
+        }
+      }
+    }
+  }
+}

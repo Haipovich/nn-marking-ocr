@@ -1,0 +1,11 @@
+numpy>=1.26
+pandas>=2.2
+opencv-python-headless>=4.10
+pillow>=10.4
+pydantic>=2.8
+pyarrow>=17.0
+rapidocr>=3.0
+onnxruntime>=1.20
+easyocr>=1.7
+streamlit>=1.39
+plotly>=5.24
