@@ -205,7 +205,7 @@ def main() -> None:
                         "Эталон": "—",
                     },
                 ]
-                st.dataframe(pd.DataFrame(fields_rows), width="stretch", hide_index=True)
+                st.table(pd.DataFrame(fields_rows).style.hide(axis="index"))
 
                 with st.expander("Сырой вывод OCR (текстовые фрагменты)"):
                     st.code(out.result.raw_text or "(пусто)")
@@ -231,11 +231,7 @@ def main() -> None:
             st.warning("Отчёт оценки не найден. Запустите: python -m marking_ocr.pipeline.evaluate")
         else:
             report = json.loads(cfg.metrics_report_path.read_text(encoding="utf-8"))
-            st.dataframe(
-                _build_metrics_table(report),
-                width="stretch",
-                hide_index=True,
-            )
+            st.table(_build_metrics_table(report).style.hide(axis="index").format(precision=2))
             th = report["thresholds"]
             st.info(
                 f"Пороги ТЗ (зафиксированы до экспериментов): "
