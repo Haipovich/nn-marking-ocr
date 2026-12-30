@@ -145,7 +145,7 @@ def main() -> None:
             col_orig.image(
                 cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB),
                 caption="Исходное изображение",
-                use_container_width=True,
+                width="stretch",
             )
 
             if st.button("Распознать маркировку", type="primary"):
@@ -173,7 +173,7 @@ def main() -> None:
                         f"Результат ({out.result.variant}, поворот {out.result.angle}°, "
                         f"{out.result.elapsed_sec:.2f} с)"
                     ),
-                    use_container_width=True,
+                    width="stretch",
                 )
 
                 st.subheader("Извлечённые реквизиты")
@@ -205,7 +205,7 @@ def main() -> None:
                         "Эталон": "—",
                     },
                 ]
-                st.dataframe(pd.DataFrame(fields_rows), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(fields_rows), width="stretch", hide_index=True)
 
                 with st.expander("Сырой вывод OCR (текстовые фрагменты)"):
                     st.code(out.result.raw_text or "(пусто)")
@@ -233,7 +233,7 @@ def main() -> None:
             report = json.loads(cfg.metrics_report_path.read_text(encoding="utf-8"))
             st.dataframe(
                 _build_metrics_table(report),
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
             th = report["thresholds"]
